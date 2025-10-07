@@ -1,2 +1,15 @@
 tours:
-  css: '#displaytimer'
+  css: 'div.tour-listing'  # Each tour container
+  multiple: true           # There are multiple tour containers
+  children:
+    band:
+      css: 'span.band-name'  # Band name
+      type: Text
+    city:
+      css: 'span.city-name'  # City name
+      type: Text
+    date:
+      css: 'span.tour-date'  # Tour date
+      type: Text
+
+
