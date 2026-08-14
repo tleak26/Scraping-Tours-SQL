@@ -13,7 +13,13 @@ HEADERS = {
 DB_FILE = "data.db"
 EXTRACT_YAML = "extract.yaml"
 
-EMAIL_USERNAME = "tamleak14@gmail.com"
+# Read email settings from environment variables instead of hardcoding a
+# personal address in source:
+#   export EMAIL_USERNAME="you@gmail.com"   (macOS/Linux)
+#   export PASSWORD="your-app-password"
+#   $env:EMAIL_USERNAME = "you@gmail.com"     (Windows PowerShell)
+#   $env:PASSWORD = "your-app-password"
+EMAIL_USERNAME = os.getenv("EMAIL_USERNAME")
 EMAIL_PASSWORD = os.getenv("PASSWORD")  # Set this environment variable
 EMAIL_RECEIVER = EMAIL_USERNAME
 EMAIL_SUBJECT = "New Tours Found!"
@@ -59,8 +65,8 @@ def store(row):
     connection.commit()
 
 def send_email(new_tours):
-    if not new_tours or not EMAIL_PASSWORD:
-        print("No new tours to email or email password not set.")
+    if not new_tours or not EMAIL_USERNAME or not EMAIL_PASSWORD:
+        print("No new tours to email, or email credentials not set.")
         return
 
     message = f"Subject: {EMAIL_SUBJECT}\n\nNew tours found:\n" + "\n".join(new_tours)
@@ -123,4 +129,3 @@ if __name__ == "__main__":
         except Exception as e:
             print("Error during scraping loop:", e)
             time.sleep(5)  # wait before retrying
-
